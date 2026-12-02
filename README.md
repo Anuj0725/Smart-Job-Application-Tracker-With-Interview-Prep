@@ -14,7 +14,7 @@ Cohort is a web application that helps students track job applications, log inte
 - **AI/ML**: Aaditya Kaushik, Nirmal Nakum, Ved Dhanani
 
 ### 📖 Docs
-- [Overview](./docs/overview.md) • [Requirements](./docs/requirements.md) • [Tech Stack](./docs/tech-stack.md) • [Deploy on Render](./docs/deploy-render.md)
+- [Overview](./docs/overview.md) • [Requirements](./docs/requirements.md) • [Tech Stack](./docs/tech-stack.md) • [Deployment](./docs/deploy.md)
 
 ### 🚀 Run Locally
 Needs Docker, Node.js 22 and (for the tests) Java 21.
