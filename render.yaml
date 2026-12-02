@@ -1,0 +1,101 @@
+# Render Blueprint: the database, the API and the website on Render's free plan.
+# Render dashboard -> New -> Blueprint -> pick this repository. Step-by-step guide: docs/deploy-render.md
+# Values marked "sync: false" are asked for when the Blueprint is created; they can be left empty and filled in later.
+
+databases:
+  - name: cohort-db
+    plan: free
+    databaseName: cohort
+    user: cohort_app
+
+services:
+  - type: web
+    name: cohort-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./api/Dockerfile
+    dockerContext: ./api
+    healthCheckPath: /health
+    envVars:
+      - key: POSTGRES_HOST
+        fromDatabase:
+          name: cohort-db
+          property: host
+      - key: POSTGRES_PORT
+        fromDatabase:
+          name: cohort-db
+          property: port
+      - key: POSTGRES_DB
+        fromDatabase:
+          name: cohort-db
+          property: database
+      - key: POSTGRES_USER
+        fromDatabase:
+          name: cohort-db
+          property: user
+      - key: POSTGRES_PASSWORD
+        fromDatabase:
+          name: cohort-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FL_POSTGRES_PASSWORD
+        generateValue: true
+      - key: CONTRIBUTION_SALT
+        generateValue: true
+      # Keeps the JVM inside the free plan's 512 MB.
+      - key: JAVA_TOOL_OPTIONS
+        value: -XX:MaxRAMPercentage=75 -XX:+UseSerialGC
+      # The website's address, e.g. https://cohort-web.onrender.com (no slash at the end).
+      - key: APP_FRONTEND_BASE_URL
+        sync: false
+      - key: APP_CORS_ALLOWED_ORIGINS
+        sync: false
+      # Email codes. "log" only writes them to the API log; "smtp" sends them (see the guide).
+      - key: APP_MAIL_SENDER
+        value: log
+      - key: EMAIL_VERIFICATION_REQUIRED
+        value: "false"
+      - key: MAIL_HOST
+        sync: false
+      - key: MAIL_PORT
+        sync: false
+      - key: MAIL_USERNAME
+        sync: false
+      - key: MAIL_PASSWORD
+        sync: false
+      # Sign in with Google / GitHub / LinkedIn. A button appears once both values of a provider are set.
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GITHUB_CLIENT_ID
+        sync: false
+      - key: GITHUB_CLIENT_SECRET
+        sync: false
+      - key: LINKEDIN_CLIENT_ID
+        sync: false
+      - key: LINKEDIN_CLIENT_SECRET
+        sync: false
+      # Optional AI features (Gemini has a free key at https://aistudio.google.com/apikey).
+      - key: AI_PROVIDER
+        value: gemini
+      - key: GEMINI_API_KEY
+        sync: false
+
+  - type: web
+    name: cohort-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      # The API's address plus /api/v1, e.g. https://cohort-api.onrender.com/api/v1
+      - key: VITE_API_BASE_URL
+        sync: false
+      - key: NODE_VERSION
+        value: "22"

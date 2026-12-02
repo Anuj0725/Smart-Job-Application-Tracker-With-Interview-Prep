@@ -1,5 +1,9 @@
 server:
-  port: 8080
+  # Render and similar hosts say which port to listen on through PORT.
+  port: ${PORT:8080}
+  # Hosts such as Render end HTTPS at a proxy in front of the app. Trusting the proxy's X-Forwarded-*
+  # headers keeps the Google / GitHub / LinkedIn redirect address on https and on the public host name.
+  forward-headers-strategy: ${SERVER_FORWARD_HEADERS_STRATEGY:framework}
 
 spring:
   application:
