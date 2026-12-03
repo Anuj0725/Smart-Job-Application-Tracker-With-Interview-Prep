@@ -144,7 +144,7 @@ class SampleDataIntegrationTest extends AbstractIntegrationTest {
         MvcResult result = mockMvc.perform(post("/api/v1/auth/register")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"email": "%s", "password": "a-genuinely-fine-password", "display_name": "Sample"}
+                                {"email": "%s", "password": "A-genuinely-fine-password-1!", "display_name": "Sample"}
                                 """.formatted(email)))
                 .andExpect(status().isCreated())
                 .andReturn();

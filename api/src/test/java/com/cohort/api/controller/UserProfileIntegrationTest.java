@@ -87,16 +87,16 @@ class UserProfileIntegrationTest extends AbstractIntegrationTest {
         mockMvc.perform(post("/api/v1/users/me/password")
                         .header("Authorization", "Bearer " + accessToken)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"current_password\": \"a-genuinely-fine-password\", \"new_password\": \"another-solid-passphrase-9\"}"))
+                        .content("{\"current_password\": \"A-genuinely-fine-password-1!\", \"new_password\": \"Another-solid-passphrase-9!\"}"))
                 .andExpect(status().isNoContent());
 
         mockMvc.perform(post("/api/v1/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"email\": \"pw-change@example.com\", \"password\": \"a-genuinely-fine-password\"}"))
+                        .content("{\"email\": \"pw-change@example.com\", \"password\": \"A-genuinely-fine-password-1!\"}"))
                 .andExpect(status().isUnauthorized());
         mockMvc.perform(post("/api/v1/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"email\": \"pw-change@example.com\", \"password\": \"another-solid-passphrase-9\"}"))
+                        .content("{\"email\": \"pw-change@example.com\", \"password\": \"Another-solid-passphrase-9!\"}"))
                 .andExpect(status().isOk());
     }
 
@@ -107,7 +107,7 @@ class UserProfileIntegrationTest extends AbstractIntegrationTest {
         mockMvc.perform(post("/api/v1/users/me/password")
                         .header("Authorization", "Bearer " + accessToken)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"current_password\": \"not-my-password-at-all\", \"new_password\": \"another-solid-passphrase-9\"}"))
+                        .content("{\"current_password\": \"not-my-password-at-all\", \"new_password\": \"Another-solid-passphrase-9!\"}"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.error.field_errors.current_password", is("The current password is incorrect.")));
     }
@@ -119,14 +119,14 @@ class UserProfileIntegrationTest extends AbstractIntegrationTest {
         mockMvc.perform(post("/api/v1/users/me/password")
                         .header("Authorization", "Bearer " + accessToken)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"current_password\": \"a-genuinely-fine-password\", \"new_password\": \"password123\"}"))
+                        .content("{\"current_password\": \"A-genuinely-fine-password-1!\", \"new_password\": \"password123\"}"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.error.code", is("WEAK_PASSWORD")));
     }
 
     private String registerAndGetAccessToken(String email, String displayName) throws Exception {
         String registerBody = """
-                {"email": "%s", "password": "a-genuinely-fine-password", "display_name": "%s"}
+                {"email": "%s", "password": "A-genuinely-fine-password-1!", "display_name": "%s"}
                 """.formatted(email, displayName);
 
         MvcResult result = mockMvc.perform(post("/api/v1/auth/register")

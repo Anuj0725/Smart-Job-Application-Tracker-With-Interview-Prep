@@ -89,7 +89,9 @@ export function RegisterPage() {
             onChange={(event) => setPassword(event.target.value)}
             required
           />
-          <p className="text-xs text-muted-foreground">At least 10 characters.</p>
+          <p className="text-xs text-muted-foreground">
+            At least 10 characters, with uppercase, lowercase, a digit, and a special character.
+          </p>
           {fieldErrors.password && <p className="text-sm text-destructive">{fieldErrors.password}</p>}
         </div>
         {error && (

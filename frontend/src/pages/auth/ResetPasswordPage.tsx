@@ -83,7 +83,7 @@ export function ResetPasswordPage() {
           </FormField>
         )}
         <CodeInput value={code} onChange={setCode} disabled={isSubmitting} autoFocus={Boolean(state.email)} />
-        <FormField id="new-password" label="New password" hint="At least 10 characters.">
+        <FormField id="new-password" label="New password" hint="At least 10 characters, with uppercase, lowercase, a digit, and a special character.">
           <PasswordInput
             id="new-password"
             autoComplete="new-password"

@@ -8,14 +8,17 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.regex.Pattern;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 
-/** FR-03: minimum length plus a common-password blocklist. */
+/** FR-03: minimum length, character complexity, and a common-password blocklist. */
 @Component
 public class PasswordPolicyValidator {
 
     private static final int MIN_LENGTH = 10;
+    private static final Pattern COMPLEXITY_PATTERN =
+            Pattern.compile("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9]).+$");
 
     private final Set<String> commonPasswords = new HashSet<>();
 
@@ -40,6 +43,10 @@ public class PasswordPolicyValidator {
         }
         if (commonPasswords.contains(password.toLowerCase())) {
             throw new WeakPasswordException("Password is too common. Choose something less predictable.");
+        }
+        if (!COMPLEXITY_PATTERN.matcher(password).matches()) {
+            throw new WeakPasswordException(
+                    "Password must include uppercase, lowercase, a digit, and a special character.");
         }
     }
 }

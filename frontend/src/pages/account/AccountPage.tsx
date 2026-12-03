@@ -99,7 +99,7 @@ export function AccountPage() {
               <FormField id="current-password" label="Current password">
                 <Input id="current-password" type="password" autoComplete="current-password" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} required />
               </FormField>
-              <FormField id="new-password" label="New password" hint="At least 10 characters.">
+              <FormField id="new-password" label="New password" hint="At least 10 characters, with uppercase, lowercase, a digit, and a special character.">
                 <Input id="new-password" type="password" autoComplete="new-password" minLength={10} value={newPassword} onChange={(e) => setNewPassword(e.target.value)} required />
               </FormField>
             </div>

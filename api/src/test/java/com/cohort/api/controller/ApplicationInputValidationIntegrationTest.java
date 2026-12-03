@@ -39,7 +39,7 @@ class ApplicationInputValidationIntegrationTest extends AbstractIntegrationTest 
         String body = mockMvc.perform(post("/api/v1/auth/register")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"email": "input-%s@example.com", "password": "a-genuinely-fine-password", "display_name": "Tester"}
+                                {"email": "input-%s@example.com", "password": "A-genuinely-fine-password-1!", "display_name": "Tester"}
                                 """.formatted(System.nanoTime())))
                 .andExpect(status().isCreated())
                 .andReturn().getResponse().getContentAsString();

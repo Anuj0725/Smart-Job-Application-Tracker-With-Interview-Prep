@@ -116,7 +116,7 @@ class ApplicationBoardIntegrationTest extends AbstractIntegrationTest {
         MvcResult result = mockMvc.perform(post("/api/v1/auth/register")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"email": "%s", "password": "a-genuinely-fine-password", "display_name": "Board"}
+                                {"email": "%s", "password": "A-genuinely-fine-password-1!", "display_name": "Board"}
                                 """.formatted(email)))
                 .andExpect(status().isCreated())
                 .andReturn();

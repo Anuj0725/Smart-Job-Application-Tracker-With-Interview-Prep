@@ -97,7 +97,7 @@ class StallDetectionIntegrationTest extends AbstractIntegrationTest {
     }
 
     private String registerAndGetAccessToken(String email, String displayName) throws Exception {
-        String json = "{\"email\":\"" + email + "\",\"password\":\"a-genuinely-fine-password\",\"display_name\":\"" + displayName + "\"}";
+        String json = "{\"email\":\"" + email + "\",\"password\":\"A-genuinely-fine-password-1!\",\"display_name\":\"" + displayName + "\"}";
         MvcResult result = mockMvc.perform(post("/api/v1/auth/register")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json))

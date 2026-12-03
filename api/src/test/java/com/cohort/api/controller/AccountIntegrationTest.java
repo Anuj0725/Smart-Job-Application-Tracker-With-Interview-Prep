@@ -126,7 +126,7 @@ class AccountIntegrationTest extends AbstractIntegrationTest {
         assertThat(filesUnder(resumeDir, doomedId)).isEmpty();
         assertThat(filesUnder(reportDir, doomedId)).isEmpty();
         verify(flExportClient).delete(doomed.userId());
-        login(doomed.email(), "a-genuinely-fine-password").andExpect(status().isUnauthorized());
+        login(doomed.email(), "A-genuinely-fine-password-1!").andExpect(status().isUnauthorized());
 
         assertThat(tablesReferencing(survivor.userId().toString())).containsAll(populatedBefore);
         mockMvc.perform(get("/api/v1/users/me/export").header("Authorization", "Bearer " + survivor.token()))
@@ -247,7 +247,7 @@ class AccountIntegrationTest extends AbstractIntegrationTest {
         String body = mockMvc.perform(post("/api/v1/auth/register")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"email": "%s", "password": "a-genuinely-fine-password", "display_name": "Tester"}
+                                {"email": "%s", "password": "A-genuinely-fine-password-1!", "display_name": "Tester"}
                                 """.formatted(email)))
                 .andExpect(status().isCreated())
                 .andReturn().getResponse().getContentAsString();

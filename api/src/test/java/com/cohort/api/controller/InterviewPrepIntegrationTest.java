@@ -162,7 +162,7 @@ class InterviewPrepIntegrationTest extends AbstractIntegrationTest {
         String response = mockMvc.perform(post("/api/v1/auth/register")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"email": "%s", "password": "a-genuinely-fine-password", "display_name": "Tester"}
+                                {"email": "%s", "password": "A-genuinely-fine-password-1!", "display_name": "Tester"}
                                 """.formatted(email)))
                 .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
         return objectMapper.readTree(response).get("access_token").asText();

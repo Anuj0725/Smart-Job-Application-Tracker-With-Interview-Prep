@@ -34,9 +34,17 @@ class PasswordPolicyValidatorTest {
                 .hasMessageContaining("too common");
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"alllowercase1!", "ALLUPPERCASE1!", "NoDigitsHere!!", "NoSpecialChar12"})
+    void rejectsPasswordsMissingCharacterClass(String password) {
+        assertThatThrownBy(() -> validator.validate(password))
+                .isInstanceOf(WeakPasswordException.class)
+                .hasMessageContaining("uppercase, lowercase, a digit, and a special character");
+    }
+
     @Test
     void acceptsALongUnlistedPassword() {
-        assertThatCode(() -> validator.validate("a-genuinely-unusual-passphrase-42"))
+        assertThatCode(() -> validator.validate("A-genuinely-Unusual-42!"))
                 .doesNotThrowAnyException();
     }
 }

@@ -133,7 +133,7 @@ class ApplicationResumeAssociationIntegrationTest extends AbstractIntegrationTes
 
     private String registerAndGetAccessToken(String email, String displayName) throws Exception {
         String registerBody = """
-                {"email": "%s", "password": "a-genuinely-fine-password", "display_name": "%s"}
+                {"email": "%s", "password": "A-genuinely-fine-password-1!", "display_name": "%s"}
                 """.formatted(email, displayName);
 
         MvcResult result = mockMvc.perform(post("/api/v1/auth/register")

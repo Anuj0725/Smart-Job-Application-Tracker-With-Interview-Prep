@@ -186,7 +186,7 @@ class ResumeSectionIntegrationTest extends AbstractIntegrationTest {
         MvcResult result = mockMvc.perform(post("/api/v1/auth/register")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"email": "%s", "password": "a-genuinely-fine-password", "display_name": "Owner"}
+                                {"email": "%s", "password": "A-genuinely-fine-password-1!", "display_name": "Owner"}
                                 """.formatted(email)))
                 .andExpect(status().isCreated())
                 .andReturn();

@@ -143,7 +143,7 @@ class DevFlRoundIntegrationTest extends AbstractIntegrationTest {
 
     private String registerAndGetAccessToken(String email) throws Exception {
         String registerBody = """
-                {"email": "%s", "password": "a-genuinely-fine-password", "display_name": "Dev Round"}
+                {"email": "%s", "password": "A-genuinely-fine-password-1!", "display_name": "Dev Round"}
                 """.formatted(email);
         MvcResult result = mockMvc.perform(post("/api/v1/auth/register")
                         .contentType(MediaType.APPLICATION_JSON)

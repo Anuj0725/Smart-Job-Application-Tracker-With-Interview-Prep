@@ -38,7 +38,7 @@ class AuthIntegrationTest extends AbstractIntegrationTest {
         String email = "happy-path@example.com";
 
         String registerBody = """
-                {"email": "%s", "password": "a-genuinely-fine-password", "display_name": "Happy Path"}
+                {"email": "%s", "password": "A-genuinely-fine-password-1!", "display_name": "Happy Path"}
                 """.formatted(email);
 
         MvcResult registerResult = mockMvc.perform(post("/api/v1/auth/register")
@@ -54,7 +54,7 @@ class AuthIntegrationTest extends AbstractIntegrationTest {
                 .get("refresh_token").asText();
 
         String loginBody = """
-                {"email": "%s", "password": "a-genuinely-fine-password"}
+                {"email": "%s", "password": "A-genuinely-fine-password-1!"}
                 """.formatted(email);
 
         MvcResult loginResult = mockMvc.perform(post("/api/v1/auth/login")
@@ -103,7 +103,7 @@ class AuthIntegrationTest extends AbstractIntegrationTest {
     @Test
     void registerRejectsDuplicateEmailWith409() throws Exception {
         String body = """
-                {"email": "duplicate@example.com", "password": "a-genuinely-fine-password", "display_name": "First"}
+                {"email": "duplicate@example.com", "password": "A-genuinely-fine-password-1!", "display_name": "First"}
                 """;
 
         mockMvc.perform(post("/api/v1/auth/register").contentType(MediaType.APPLICATION_JSON).content(body))
@@ -128,7 +128,7 @@ class AuthIntegrationTest extends AbstractIntegrationTest {
     @Test
     void loginWithWrongPasswordAndUnknownEmailReturnIdenticalResponses() throws Exception {
         String registerBody = """
-                {"email": "enum-check@example.com", "password": "a-genuinely-fine-password", "display_name": "Enum Check"}
+                {"email": "enum-check@example.com", "password": "A-genuinely-fine-password-1!", "display_name": "Enum Check"}
                 """;
         mockMvc.perform(post("/api/v1/auth/register").contentType(MediaType.APPLICATION_JSON).content(registerBody))
                 .andExpect(status().isCreated());
